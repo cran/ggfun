@@ -223,7 +223,11 @@ df_text <- data.frame(
 
 p_text <- ggplot(df_text, aes(x, y, label = label)) +
   geom_text(size = 5) +
-  labs(title = "Edited text grobs")
+  labs(title = "One call, every text element")
 
+# font family, face and colour
 set_font(p_text, family = "serif", fontface = "italic", color = "firebrick")
+
+# size in points, and the result is still a plot that takes `+`
+set_font(p_text, size = 8) + labs(caption = "set_font() returns a plot")
 
