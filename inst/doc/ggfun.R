@@ -160,6 +160,21 @@ ggplot(df_glyph, aes(x, y)) +
 
 
 ## -----------------------------------------------------------------------------
+#| label: geom-batman
+df_bat <- data.frame(
+  x = 1:4,
+  y = c(1, 2, 1.4, 2.4),
+  angle = c(0, 45, 90, 135),
+  colour = c("grey20", "tomato", "steelblue", "orange")
+)
+
+ggplot(df_bat, aes(x, y)) +
+  geom_batman(aes(angle = angle, fill = colour), size = 32, colour = "grey20") +
+  coord_equal(xlim = c(0.5, 4.5), ylim = c(0.5, 3.2)) +
+  theme_noaxis()
+
+
+## -----------------------------------------------------------------------------
 #| label: facet-set-labels
 p_facet <- ggplot(mtcars, aes(disp, drat)) +
   geom_point() +
